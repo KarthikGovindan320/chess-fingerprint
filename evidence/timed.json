@@ -1,0 +1,26 @@
+{
+  "moves": {
+    "first": 197,
+    "top3": 290,
+    "gained": 0,
+    "lost": 0
+  },
+  "timing": {
+    "first": 231,
+    "top3": 309,
+    "gained": 46,
+    "lost": 12
+  },
+  "engine": {
+    "first": 194,
+    "top3": 285,
+    "gained": 8,
+    "lost": 11
+  },
+  "both": {
+    "first": 226,
+    "top3": 307,
+    "gained": 45,
+    "lost": 16
+  }
+}

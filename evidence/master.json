@@ -1,0 +1,14 @@
+{
+  "moves": {
+    "first": 74,
+    "top3": 115,
+    "gained": 0,
+    "lost": 0
+  },
+  "engine": {
+    "first": 73,
+    "top3": 117,
+    "gained": 2,
+    "lost": 3
+  }
+}
