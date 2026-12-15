@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chessprint · Player identification</title><style>/*css*/</style></head>
+<body>
+<header><nav><b class="brand"><svg width="32" height="36" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36H30M5 31Q5 25 13 21T20 13L10 19 4 15 13 5 12 2Q32 3 30 31H10Q10 28 16 25T24 14Q25 9 17 7M26 24L26 31H16L22 27"/><circle cx="13" cy="11" r=".6"/></svg>Chessprint</b><button id="about">How it works</button><button id="import">↑ &nbsp; Import PGN</button><button class="primary" id="identify">Identify a game</button></nav></header>
+<main>
+<section class="intro"><div><small><i></i> PLAYER IDENTIFICATION</small><h1>Who played these games?</h1></div><button id="shuffle">⤨ &nbsp; New mystery</button></section>
+<div class="mode"><label for="model">Recognition model</label><select id="model"><option value="online">Neural · 4,096 Lichess accounts</option><option value="masters">Neural · 12 masters</option><option value="classic">Classic · 12 masters</option><option value="database">My database</option></select><button id="results">Benchmarks ↗</button></div>
+<div class="layout">
+<section class="viewer">
+<div class="row"><select id="game" aria-label="Select game"></select><span id="side"></span></div>
+<div id="board" aria-label="Chess position"></div>
+<div class="transport"><button id="start" aria-label="First position">|‹</button><button id="prev" aria-label="Previous move">‹</button><button id="play" aria-label="Play or pause">▶</button><button id="next" aria-label="Next move">›</button><button id="end" aria-label="Last position">›|</button><output id="move"></output></div>
+<input type="range" id="seek" min="0" aria-label="Move number">
+<div id="forecast" hidden>
+<div class="row"><label for="candidate">Predict next move</label><select id="candidate"></select></div>
+<div id="forecasts"></div>
+<div class="row"><button id="actualMove">Reveal move</button><output id="played"></output><button id="nextTurn">Next turn ›</button></div>
+</div>
+</section>
+<section class="analysis">
+<div class="row"><h2 id="source">Mystery player</h2><div id="sizes"></div></div>
+<div id="extras" hidden><label><input id="timing" type="checkbox" checked> Move timing</label><label><input id="engine" type="checkbox"> Stockfish</label><label><input id="policy" type="checkbox"> Move prediction</label><div id="coverage"></div></div>
+<div class="hero"><svg id="print" viewBox="0 0 200 220" aria-hidden="true"></svg><small id="matchLabel">TOP MATCH</small><h3 id="winner"></h3><span id="summary"></span></div>
+<div class="row"><small>PLAYER RANKING</small><button id="expand">View all 12</button></div>
+<div id="ranking"></div>
+<div id="answer" aria-live="polite"></div>
+</section></div>
+<section class="evidence"><div class="row"><h2 id="clueTitle">Opening clues</h2><label><input type="checkbox" id="late"> Skip first 10 moves per side</label></div><p id="why"></p><div id="signals"></div></section>
+<footer>Chessprint &nbsp; / &nbsp; Runs locally <button id="profiles">Manage players</button><button id="metrics">Test results</button></footer>
+</main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<script>/*js*/</script></body></html>
