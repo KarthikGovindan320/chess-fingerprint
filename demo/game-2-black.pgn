@@ -1,0 +1,7 @@
+[Event "Chessprint"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 c6 2. Nf3 d5 3. d3 dxe4 4. dxe4 Qxd1+ 5. Kxd1 Nf6 6. Nfd2 g5 7. a4 g4 8. Bd3 Nbd7 9. Nc3 Ne5 10. Nc4 Nxd3 11. cxd3 Be6 12. Ke2 Bg7 13. Be3 Nd7 14. Rac1 f5 15. exf5 Bxf5 16. Ne4 O-O 17. b4 Nf6 18. Nxf6+ Bxf6 19. Na5 Rfd8 20. Nxb7 Rxd3 21. Nc5 Ra3 22. Rhd1 Rb8 23. Rc4 Kf7 24. Nd7 Ra2+ 25. Ke1 Be6 26. Rxc6 Bxd7 27. Rxd7 Rxb4 28. Rxa7 Bd4 29. Rac7 Bxe3 30. fxe3 Rxg2 *
+
