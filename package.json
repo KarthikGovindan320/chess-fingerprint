@@ -1,0 +1,33 @@
+{
+  "name": "chess-fingerprint",
+  "version": "1.0.0",
+  "description": "Offline chess player recognition from move histories",
+  "main": "index.html",
+  "scripts": {
+    "test": "node neural/check.js && node test.js && node demo/test.js",
+    "build": "node build.js",
+    "train": "python3 prepare.py && node train.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KarthikGovindan320/chess-fingerprint.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/KarthikGovindan320/chess-fingerprint/issues"
+  },
+  "homepage": "https://github.com/KarthikGovindan320/chess-fingerprint#readme",
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "chess.js": "^1.4.0",
+    "chessboard-element": "^1.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0"
+  }
+}
