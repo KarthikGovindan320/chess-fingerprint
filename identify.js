@@ -17,7 +17,7 @@ export function identification(full, mid, modal, examples, onResult) {
     worker = null
   }
   $('modal').addEventListener('close', cancel)
-  function start() {
+  function start(quick = false) {
     modal(
       'Identify a player',
       `
@@ -69,7 +69,7 @@ export function identification(full, mid, modal, examples, onResult) {
         : ''
     }
     if (library) ready()
-    function build(demo) {
+    function build(demo, onReady) {
       const minimum = demo ? 10 : Number($('minimum').value)
       if (!Number.isInteger(minimum) || minimum < 2) {
         status.textContent = 'Choose a minimum of 2 or more games.'
@@ -135,6 +135,8 @@ export function identification(full, mid, modal, examples, onResult) {
             await wait()
           })
           if (ticket !== revision) return
+          $('quickBlitz').hidden = demo !== 'blitz'
+          $('quickBlitz').textContent = 'Next blitz game'
           deck = []
           library = {
             names: data.names,
@@ -146,6 +148,7 @@ export function identification(full, mid, modal, examples, onResult) {
           }
           $('train').disabled = $('blitz').disabled = $('example').disabled = false
           ready()
+          onReady?.()
         } catch (e) {
           if (ticket === revision) fail(e.message)
         }
@@ -239,6 +242,14 @@ export function identification(full, mid, modal, examples, onResult) {
       } catch (e) {
         $('queryError').textContent = e.message
       }
+    }
+    if (quick === true) {
+      const draw = () => {
+        $('sampleQuery').click()
+        $('predict').click()
+      }
+      if (library?.demo === 'blitz') draw()
+      else if (!library) build('blitz', draw)
     }
   }
   return start

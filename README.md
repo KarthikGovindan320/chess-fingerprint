@@ -1,14 +1,14 @@
 # Chessprint
 
+**[Play the live demo](https://chessprint-639026421453.asia-south1.run.app/)** · [Download the offline version](index.html)
+
 Can you tell who played Black from one anonymous chess game?
 
 I tried it with seven Chess.com accounts. On the first game, the model picked gmjoey1. I switched on move timing and it changed its pick to hikaru. That was the right call. On 12 other games the clock talked it out of a correct answer.
 
-**[Download the offline demo](index.html)** and open the saved HTML file in a browser. On GitHub, use the **Download raw file** button. The board, games and trained models are all in that file.
+Choose **Try one blitz game** to draw a random game and see the model's pick. Toggle **Move timing** before revealing the answer. To predict the next move, pick a player below the board and click **Reveal move**.
 
-1. Click **Identify a game** and choose **Timed blitz demo**.
-2. Click **Draw random game**, then **Identify player**.
-3. Toggle **Move timing** before revealing the answer. To try predicting the next move, pick a player below the board and click **Reveal move**.
+The live demo runs the models in your browser. Imported games stay in the tab. For offline use, open [index.html](index.html) on GitHub, click **Download raw file** and open the saved file in a browser.
 
 ![Chessprint replaying the first blitz game with Black as the target and move timing enabled](assets/blitz.png)
 
@@ -49,6 +49,12 @@ The benchmark replays all 350 blitz games and writes [results](policy/results.js
 - [Training notes](EXPERIMENTS.md) cover the 4,096-account Lichess model, the opening experiments and the master archives.
 - [Clock and engine tests](evidence/README.md) explain the public Chess.com data and Stockfish settings.
 - [Move prediction](policy/README.md) describes the neural network and how it adapts to an uploaded player.
+
+## Deploy to Cloud Run
+
+With dependencies installed and the Google Cloud CLI set to your intended project, run `./deploy/run.sh`. It builds a public service named `chessprint` in `asia-south1` by default. Set `REGION` to choose another region. The build uploads only the standalone page, icon, Dockerfile and nginx configuration. Instances scale to zero when idle. Cloud Build, image storage and traffic can incur charges.
+
+Run `node deploy/check.js https://YOUR-SERVICE-URL` to verify the live demo in a fresh mobile-sized browser session.
 
 ## Credits
 

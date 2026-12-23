@@ -461,7 +461,8 @@ const identify = identification(network, middleNet, modal, examples, (library, r
   $('late').checked = false
   render()
 })
-$('identify').onclick = identify
+$('identify').onclick = () => identify()
+$('quickBlitz').onclick = () => identify(true)
 $('close').onclick = () => $('modal').close()
 $('results').onclick = $('metrics').onclick = () =>
   modal(
