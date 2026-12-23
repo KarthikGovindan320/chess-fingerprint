@@ -4,9 +4,10 @@
   "description": "Offline chess player recognition from move histories",
   "main": "index.html",
   "scripts": {
-    "test": "node neural/check.js && node test.js && node demo/test.js",
+    "test": "node neural/check.js && node test.js && node demo/test.js && node evidence/test.js",
     "build": "node build.js",
-    "train": "python3 prepare.py && node train.js"
+    "train": "python3 prepare.py && node train.js",
+    "benchmark": "node policy/benchmark.js"
   },
   "repository": {
     "type": "git",

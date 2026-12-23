@@ -1,2 +1,9 @@
 data/
 node_modules/
+*.pt
+*.log
+__pycache__/
+.venv/
+.env
+.env.*
+neural/send.py
