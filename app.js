@@ -122,39 +122,10 @@ document.onkeydown = (e) => {
   if (e.key === 'ArrowLeft') $('prev').click()
   if (e.key === 'ArrowRight') $('next').click()
 }
-// Nested ridges with offsets derived from the selected player's move sample.
-function fingerprint(text) {
-  let seed = 0
-  for (const c of text) seed = (seed * 31 + c.charCodeAt(0)) >>> 0
-  const phase = (seed % 100) / 16
-  let svg = ''
-  for (let j = 1; j < 24; j++) {
-    let d = ''
-    for (let k = 0; k <= 180; k++) {
-      const t = (k * Math.PI) / 90,
-        r = j * 4.6 * (1 + 0.05 * Math.sin(3 * t + phase) + 0.035 * Math.cos(5 * t))
-      const x =
-        100 + r * Math.cos(t) + (13 * Math.sin(2 * t) * j) / 24 + 10 * Math.cos(phase + j / 9)
-      const y = 115 + 1.26 * r * Math.sin(t) + 12 * Math.sin(phase + j / 6)
-      d += (k === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1)
-    }
-    svg +=
-      '<path d="' +
-      d +
-      '" fill="none" stroke="#81eac1" stroke-width="2.25" stroke-linecap="round" stroke-dasharray="' +
-      (42 + j * 4) +
-      ' ' +
-      ((j % 4) + 4) +
-      '" stroke-dashoffset="' +
-      ((seed % 83) + j * 17) +
-      '"/>'
-  }
-  $('print').innerHTML = svg
-}
 function render() {
   games = batch.slice(0, size)
   const database = mode === 'database'
-  $('shuffle').textContent = database ? 'Identify another game' : '⤨  New mystery'
+  $('shuffle').textContent = database ? 'Identify another game' : 'New mystery'
   document.querySelector('h1').textContent =
     database && size === 1 ? 'Who played this game?' : 'Who played these games?'
   const neural = mode !== 'classic'
@@ -239,10 +210,7 @@ function render() {
     .map((_, i) => '<option value="' + i + '">Game ' + (i + 1) + ' of ' + size + '</option>')
     .join('')
   selectGame(0, skip ? 22 : 20)
-  $('matchLabel').textContent = database && size === 1 ? 'FIRST CHOICE · SINGLE GAME' : 'TOP MATCH'
-  $('winner').innerHTML = (
-    best.value === scores[1].value ? 'No clear match' : escape(names[best.id])
-  ).replace(/ (\S+)$/, '<br>$1')
+  $('winner').textContent = best.value === scores[1].value ? 'No clear match' : names[best.id]
   $('summary').textContent =
     games.length +
     ' game' +
@@ -258,7 +226,6 @@ function render() {
       0,
     ) +
     ' target moves'
-  fingerprint(games.map((g) => g[1]).join())
   function results() {
     $('expand').textContent = expanded
       ? 'Show fewer'
@@ -537,7 +504,7 @@ $('about').onclick = () =>
 <table><tr><th>Games</th><th>First choice</th><th>Top 3</th></tr>${db.stats.map((s) => '<tr><td>' + s.n + '</td><td>' + s.hits + '/' + s.total + ' · ' + ((100 * s.hits) / s.total).toFixed(1) + '%</td><td>' + ((100 * s.top3) / s.total).toFixed(1) + '%</td></tr>').join('')}</table>
 <p>When we skip the first ten moves by both sides, first-choice accuracy drops to ${db.late.map((s) => ((s.hits * 100) / s.total).toFixed(1) + '%').join(' / ')} respectively. Random guessing gives 8.3% for first choice. Each row reuses the same games in different group sizes. Opening fashions and opponents can reveal the era. These numbers apply only to this archive and roster.</p>
 <p>${masters.join(' · ')}</p>
-<p>Piece artwork by Cburnett via Wikimedia Commons and chessboard-element, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Fingerprint art is decorative.</p>`,
+<p>Piece artwork by Cburnett via Wikimedia Commons and chessboard-element, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>.</p>`,
   )
 function importForm(enroll) {
   modal(

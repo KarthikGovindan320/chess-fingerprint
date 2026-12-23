@@ -78,6 +78,7 @@ try {
     await p.locator('#timing').setChecked(timing)
     await p.locator('#engine').setChecked(engine)
     assert.equal(await p.innerText('#winner'), row[col])
+    if (timing && !engine) await p.screenshot({ path: '/tmp/chess-clock.png', fullPage: true })
     assert.equal(await p.locator('.clue').count(), 3 + Number(timing) + Number(engine))
   }
   await p.screenshot({ path: '/tmp/chess-timed.png', fullPage: true })
